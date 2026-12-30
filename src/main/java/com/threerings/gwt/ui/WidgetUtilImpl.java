@@ -49,16 +49,30 @@ public class WidgetUtilImpl
         if (obj.flashVars != null) {
             params += "<param name=\"FlashVars\" value=\"" + obj.flashVars + "\">";
         }
+        
+        String subtag = "<embed id=\"" + obj.ident + "\""+
+                  " src=\"" + obj.movie + "\"" +
+                  (obj.width.length() > 0 ? " width=\"" + obj.width + "\"": "") +
+                  (obj.height.length() > 0 ? " height=\"" + obj.height + "\"" : "") +
+                  " allowfullscreen=\"true\"" +
+                  " allowscriptaccess=\"sameDomain\"" +
+                  " wmode=\"" + transparent + "\"" +
+                  " bgcolor=\"" + obj.bgcolor + "\"" +
+                  (obj.flashVars != null ? " FlashVars=\"" + obj.flashVars + "\"" : "") +
+                  " type=\"application/x-shockwave-flash\">" +
+                  "</embed>";
 
-        String tag = "<object id=\"" + obj.ident + "\" type=\"application/x-shockwave-flash\"";
+        String tag = "<object id=\"" + obj.ident + "\""+
+                     " classid=\"clsid:d27cdb6e-ae6d-11cf-96b8-444553540000\" "+
+                     " type=\"application/x-shockwave-flash\"";
         if (obj.width.length() > 0) {
             tag += " width=\"" + obj.width + "\"";
         }
         if (obj.height.length() > 0) {
             tag += " height=\"" + obj.height + "\"";
         }
-        tag += " allowFullScreen=\"true\" allowScriptAccess=\"sameDomain\">" + params + "</object>";
-        return tag;
+        tag += " allowFullScreen=\"true\" allowScriptAccess=\"sameDomain\">" + params + subtag + "</object>";
+        return subtag;
     }
 
     /**
